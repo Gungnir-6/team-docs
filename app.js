@@ -279,13 +279,6 @@
         scheduleSave();
       });
     });
-
-    // 防止按钮点击冒泡到卡片导致重复打开
-    els.slots.addEventListener('click', function (e) {
-      if (e.target.closest('[data-act="camera"]') || e.target.closest('[data-act="album"]')) {
-        e.stopPropagation();
-      }
-    }, true);
   }
 
   // 旋转缩略图：直接重绘，避免 CSS 旋转导致溢出
