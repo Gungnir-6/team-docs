@@ -3,60 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#4338ca">
+<meta name="theme-color" content="#0f3323">
 <meta name="format-detection" content="telephone=no">
-<title>青壹FC 队员材料采集 · 身份证/大头照/保险/体检</title>
+<title>陇超 · 金昌队选拔｜队员报名材料</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="hero">
   <div class="hero-inner">
-    <p class="eyebrow">青壹FC · 队员材料采集</p>
-    <h1>队员材料采集</h1>
-    <p class="sub">身份证正反面 · 大头照 · 保险凭证 · 体检报告<br>填好后一键生成 PDF，直接下载或分享</p>
+    <div class="hero-top">
+      <span class="club">陇超</span>
+      <span class="event">金昌队选拔</span>
+    </div>
+    <h1>队员报名材料</h1>
+    <p class="sub">身份证、大头照、保险、体检报告<br>一次交齐，生成 PDF 发给领队</p>
   </div>
 </header>
 
 <main>
   <section class="card" id="info-card">
-    <h2 class="card-title">① 填写队员信息</h2>
+    <div class="card-head"><span class="sec-no">01</span><h2 class="card-title">基本信息</h2></div>
     <div class="grid">
       <label class="field">
         <span>姓名 <em>必填</em></span>
-        <input type="text" data-field="name" placeholder="如：勾小乐" autocomplete="name" enterkeyhint="next">
+        <input type="text" data-field="name" placeholder="姓名" autocomplete="name" enterkeyhint="next">
       </label>
       <label class="field">
         <span>联系电话</span>
-        <input type="tel" data-field="phone" placeholder="用于紧急联系" autocomplete="tel" inputmode="tel">
+        <input type="tel" data-field="phone" placeholder="手机号" autocomplete="tel" inputmode="tel">
       </label>
     </div>
     <label class="field">
       <span>所属队伍 / 单位</span>
-      <input type="text" data-field="team" value="青壹FC" placeholder="如：青壹FC">
+      <input type="text" data-field="team" placeholder="填写队伍 / 单位名称">
     </label>
     <label class="field">
       <span>备注（可选）</span>
-      <textarea data-field="note" rows="2" placeholder="如：保险单号、过敏史、特殊说明"></textarea>
+      <textarea data-field="note" rows="2" placeholder="保险单号、过敏史或其他说明"></textarea>
     </label>
   </section>
 
   <div class="card note-card">
-    <h2 class="card-title">② 上传材料</h2>
-    <p class="tip">拍完自动压缩，手机流量也省。<strong>照片只存于本机浏览器</strong>，不会上传服务器；刷新页面不会丢失。</p>
-    <p class="progress" id="progress">0 / 5 项材料已就绪</p>
+    <div class="card-head"><span class="sec-no">02</span><h2 class="card-title">材料上传</h2></div>
+    <p class="tip">照片只在这台手机上处理，不会上传服务器；刷新或误关页面会保留已填内容。</p>
+    <div class="status">
+      <span class="pips" id="pips"></span>
+      <span class="progress" id="progress">0 / 5 项已备</span>
+    </div>
   </div>
 
   <div id="slots"></div>
 
-  <p class="foot-tip">小贴士：身份证请平放、光线均匀、四角拍全；体检报告有多页时逐页添加，顺序即 PDF 页序；拍歪了可点 ⟳ 旋转。</p>
+  <p class="foot-tip">身份证：平放、光线均匀、四角拍全，避免反光。<br>体检报告有多页时逐页添加，顺序就是 PDF 页序。</p>
 </main>
 
 <footer class="bar">
-  <button type="button" class="btn primary" id="btn-generate">生成 PDF 并下载</button>
+  <button type="button" class="btn primary" id="btn-generate">生成 PDF</button>
   <div class="bar-links">
     <button type="button" class="btn link" id="btn-clear">清空重填</button>
-    <button type="button" class="btn link" id="btn-copy-link">🔗 复制本页链接</button>
+    <button type="button" class="btn link" id="btn-copy-link">复制链接</button>
   </div>
 </footer>
 
@@ -71,12 +77,13 @@
 
 <div class="sheet" id="result">
   <div class="sheet-box">
-    <h3>PDF 已生成 ✅</h3>
+    <p class="sheet-kicker">已完成</p>
+    <h3>PDF 已生成</h3>
     <p id="result-info"></p>
     <button type="button" class="btn primary" id="btn-download">再次下载</button>
     <button type="button" class="btn ghost" id="btn-share" hidden>发送到微信 / 邮件</button>
     <button type="button" class="btn link" id="btn-close-result">关闭</button>
-    <p class="sheet-tip">iPhone 若提示「已下载」，可在「文件」App 中查看；安卓在「下载」文件夹。</p>
+    <p class="sheet-tip">iPhone 若提示「已下载」，在「文件」App 里找；安卓在「下载」文件夹。</p>
   </div>
 </div>
 

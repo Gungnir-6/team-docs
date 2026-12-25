@@ -17,7 +17,7 @@
   ];
 
   var state = {
-    fields: { name: '', phone: '', team: '青壹FC', note: '' },
+    fields: { name: '', phone: '', team: '', note: '' },
     items: {}
   };
 
@@ -115,7 +115,6 @@
     return dbGet('draft').then(function (draft) {
       if (!draft) return;
       state.fields = Object.assign(state.fields, draft.fields || {});
-      if (!state.fields.team) state.fields.team = '青壹FC';
       SLOTS.forEach(function (s) {
         state.items[s.key] = ((draft.items || {})[s.key] || []).filter(function (it) { return it && it.blob; });
       });
@@ -217,20 +216,20 @@
   /* ---------------- 界面渲染 ---------------- */
 
   function buildSlotCards() {
-    els.slots.innerHTML = SLOTS.map(function (s) {
+    els.slots.innerHTML = SLOTS.map(function (s, n) {
       return '' +
         '<section class="card slot" data-slot="' + s.key + '">' +
           '<div class="slot-head">' +
             '<div class="slot-title">' +
-              '<h3>' + s.name + '<span class="req">必填</span></h3>' +
+              '<h3><span class="idx">' + 'ABCDE'.charAt(n) + '</span>' + s.name + '<span class="req">必填</span></h3>' +
               '<p class="hint">' + s.hint + '</p>' +
             '</div>' +
             '<span class="count" data-count>0/' + s.max + '</span>' +
           '</div>' +
           '<div class="thumbs" data-thumbs></div>' +
           '<div class="actions">' +
-            '<button type="button" class="btn ghost" data-act="camera">📷 拍照</button>' +
-            '<button type="button" class="btn ghost" data-act="album">🖼 从相册选择</button>' +
+            '<button type="button" class="btn ghost" data-act="camera">拍照</button>' +
+            '<button type="button" class="btn ghost" data-act="album">从相册选择</button>' +
           '</div>' +
           '<input type="file" accept="image/*" capture="' + s.capture + '" data-input="camera" hidden>' +
           '<input type="file" accept="image/*" multiple data-input="album" hidden>' +
@@ -326,17 +325,17 @@
     }
     box.innerHTML = list.map(function (it, i) {
       var reorder = list.length > 1
-        ? '<button type="button" class="mini" data-act="left" title="前移" ' + (i === 0 ? 'disabled' : '') + '>◀</button>' +
-          '<button type="button" class="mini" data-act="right" title="后移" ' + (i === list.length - 1 ? 'disabled' : '') + '>▶</button>'
+        ? '<button type="button" class="mini" data-act="left" title="前移" ' + (i === 0 ? 'disabled' : '') + '>‹</button>' +
+          '<button type="button" class="mini" data-act="right" title="后移" ' + (i === list.length - 1 ? 'disabled' : '') + '>›</button>'
         : '';
       return '' +
         '<div class="thumb" data-id="' + it.id + '">' +
           '<img src="' + it.thumb + '" alt="">' +
           '<span class="badge">' + (i + 1) + '</span>' +
           '<div class="tools">' +
-            '<button type="button" class="mini" data-act="rot" title="旋转90°">⟳</button>' +
+            '<button type="button" class="mini" data-act="rot" title="旋转90°">↻</button>' +
             reorder +
-            '<button type="button" class="mini danger" data-act="del" title="删除">✕</button>' +
+            '<button type="button" class="mini danger" data-act="del" title="删除">×</button>' +
           '</div>' +
         '</div>';
     }).join('');
@@ -355,7 +354,12 @@
     var done = SLOTS.filter(function (s) {
       return (state.items[s.key] || []).length > 0;
     }).length;
-    els.progress.textContent = done + ' / 5 项材料已就绪';
+    if (els.pips) {
+      els.pips.innerHTML = SLOTS.map(function (s) {
+        return '<i class="' + ((state.items[s.key] || []).length ? 'on' : '') + '"></i>';
+      }).join('');
+    }
+    els.progress.textContent = done + ' / 5 项已备';
     els.progress.classList.toggle('ok', done === 5);
   }
 
@@ -413,21 +417,21 @@
   function renderCover(fields, counts) {
     var p = newPage(), g = p.g;
     var t = nowParts();
-    var grad = g.createLinearGradient(0, 0, A4.w, 380);
-    grad.addColorStop(0, '#4338ca');
-    grad.addColorStop(1, '#7c3aed');
-    g.fillStyle = grad;
+    g.fillStyle = '#0f3323';
     g.fillRect(0, 0, A4.w, 380);
+    g.fillStyle = '#b8862c';
+    g.fillRect(0, 380, A4.w, 5);
 
-    g.fillStyle = '#ffffff';
+    g.fillStyle = '#f6f1e2';
     setFont(g, 66, 700);
-    g.fillText('队员材料汇总', M, 168);
-    setFont(g, 33, 400);
-    g.fillStyle = 'rgba(255,255,255,0.88)';
-    g.fillText('身份证 · 大头照 · 保险凭证 · 体检报告', M, 236);
-    setFont(g, 28, 400);
-    g.fillStyle = 'rgba(255,255,255,0.72)';
-    g.fillText('生成时间  ' + t.dateTime, M, 300);
+    g.fillText('队员报名材料', M, 160);
+    setFont(g, 31, 400);
+    g.fillStyle = 'rgba(246,241,226,0.86)';
+    g.fillText('陇超 · 金昌队选拔', M, 226);
+    setFont(g, 26, 400);
+    g.fillStyle = 'rgba(246,241,226,0.64)';
+    g.fillText('身份证 · 大头照 · 保险凭证 · 体检报告', M, 292);
+    g.fillText('生成时间  ' + t.dateTime, M, 346);
 
     var y = 470;
     var rows = [
@@ -437,16 +441,16 @@
     ];
     rows.forEach(function (r) {
       setFont(g, 28, 400);
-      g.fillStyle = '#94a3b8';
+      g.fillStyle = '#8a8270';
       g.fillText(r[0], M, y);
       setFont(g, 44, 600);
-      g.fillStyle = '#0f172a';
+      g.fillStyle = '#16221c';
       g.fillText(r[1], M + 300, y);
       y += 78;
     });
 
     y += 24;
-    g.strokeStyle = '#e2e8f0';
+    g.strokeStyle = '#d9d2c1';
     g.lineWidth = 2;
     g.beginPath();
     g.moveTo(M, y);
@@ -455,18 +459,18 @@
 
     y += 64;
     setFont(g, 38, 700);
-    g.fillStyle = '#1e293b';
+    g.fillStyle = '#16221c';
     g.fillText('材料清单', M, y);
     y += 56;
 
     SLOTS.forEach(function (s) {
       var n = counts[s.key] || 0;
       setFont(g, 32, 400);
-      g.fillStyle = n > 0 ? '#16a34a' : '#cbd5e1';
+      g.fillStyle = n > 0 ? '#1a4f35' : '#c9c2b0';
       g.fillText(n > 0 ? '✓' : '○', M, y);
-      g.fillStyle = '#334155';
+      g.fillStyle = '#3c463f';
       g.fillText(s.name, M + 62, y);
-      g.fillStyle = '#64748b';
+      g.fillStyle = '#7a7363';
       var label = n > 0 ? n + ' 张' : '未提供';
       g.textAlign = 'right';
       g.fillText(label, A4.w - M, y);
@@ -477,21 +481,21 @@
     if (fields.note) {
       y += 28;
       setFont(g, 28, 400);
-      g.fillStyle = '#94a3b8';
+      g.fillStyle = '#8a8270';
       g.fillText('备注', M, y);
       y += 44;
       setFont(g, 32, 400);
-      g.fillStyle = '#334155';
+      g.fillStyle = '#3c463f';
       wrapText(g, fields.note, A4.w - 2 * M).forEach(function (line) {
         g.fillText(line, M, y);
         y += 48;
       });
     }
 
-    g.fillStyle = '#f1f5f9';
+    g.fillStyle = '#f4f0e5';
     g.fillRect(0, A4.h - 150, A4.w, 150);
     setFont(g, 26, 400);
-    g.fillStyle = '#94a3b8';
+    g.fillStyle = '#8a8270';
     g.fillText('本文件由网页在本地浏览器生成，材料不会上传服务器。', M, A4.h - 78);
     return p.canvas;
   }
@@ -501,23 +505,23 @@
     var t = nowParts();
 
     setFont(g, 50, 700);
-    g.fillStyle = '#0f172a';
+    g.fillStyle = '#16221c';
     g.fillText(opts.slotName, M, 150);
 
     if (opts.total > 1) {
       setFont(g, 30, 400);
-      g.fillStyle = '#6366f1';
+      g.fillStyle = '#b8862c';
       g.textAlign = 'right';
       g.fillText('第 ' + opts.index + ' / ' + opts.total + ' 张', A4.w - M, 150);
       g.textAlign = 'left';
     }
 
     setFont(g, 30, 400);
-    g.fillStyle = '#64748b';
+    g.fillStyle = '#7a7363';
     var sub = (opts.fields.name || '未填写姓名') + (opts.fields.team ? ' · ' + opts.fields.team : '');
     g.fillText(sub, M, 212);
 
-    g.strokeStyle = '#e2e8f0';
+    g.strokeStyle = '#d9d2c1';
     g.lineWidth = 2;
     g.beginPath();
     g.moveTo(M, 250);
@@ -539,19 +543,19 @@
     var boxX = (A4.w - boxW) / 2;
     var boxY = top + (maxH - boxH) / 2;
 
-    g.fillStyle = '#f8fafc';
-    roundRect(g, boxX, boxY, boxW, boxH, 14);
+    g.fillStyle = '#f4f0e5';
+    roundRect(g, boxX, boxY, boxW, boxH, 10);
     g.fill();
 
     var ix = boxX + (boxW - dw) / 2;
     var iy = boxY + (boxH - dh) / 2;
     g.drawImage(src, ix, iy, dw, dh);
 
-    g.strokeStyle = '#e2e8f0';
-    g.lineWidth = 3;
+    g.strokeStyle = '#d9d2c1';
+    g.lineWidth = 2;
     g.strokeRect(ix - 2, iy - 2, dw + 4, dh + 4);
 
-    g.strokeStyle = '#e2e8f0';
+    g.strokeStyle = '#d9d2c1';
     g.lineWidth = 2;
     g.beginPath();
     g.moveTo(M, A4.h - 150);
@@ -559,7 +563,7 @@
     g.stroke();
 
     setFont(g, 26, 400);
-    g.fillStyle = '#94a3b8';
+    g.fillStyle = '#8a8270';
     g.fillText((opts.fields.name || '') + ' · ' + t.dateTime, M, A4.h - 96);
     g.textAlign = 'right';
     g.fillText('第 ' + opts.pageNo + ' / ' + opts.pageTotal + ' 页', A4.w - M, A4.h - 96);
@@ -711,6 +715,7 @@
     els.btnShare = $('#btn-share');
     els.infoCard = $('#info-card');
     els.btnGenerate = $('#btn-generate');
+    els.pips = $('#pips');
   }
 
   function bindFields() {
@@ -751,11 +756,9 @@
 
     $('#btn-clear').addEventListener('click', function () {
       if (!confirm('确定清空所有已填写的内容和照片？')) return;
-      state.fields = { name: '', phone: '', team: '青壹FC', note: '' };
+      state.fields = { name: '', phone: '', team: '', note: '' };
       state.items = {};
-      document.querySelectorAll('[data-field]').forEach(function (i) {
-        i.value = i.getAttribute('data-field') === 'team' ? '青壹FC' : '';
-      });
+      document.querySelectorAll('[data-field]').forEach(function (i) { i.value = ''; });
       renderAll();
       dbPut('draft', null).catch(function () {});
       els.result.classList.remove('show');
