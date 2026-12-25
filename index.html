@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#4338ca">
+<meta name="format-detection" content="telephone=no">
+<title>队员材料采集 · 身份证/大头照/保险/体检</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">队长 / 领队专用</p>
+    <h1>队员材料采集</h1>
+    <p class="sub">身份证正反面 · 大头照 · 保险凭证 · 体检报告<br>填好后一键生成 PDF，直接下载或分享</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="info-card">
+    <h2 class="card-title">① 填写队员信息</h2>
+    <div class="grid">
+      <label class="field">
+        <span>姓名 <em>必填</em></span>
+        <input type="text" data-field="name" placeholder="如：勾小乐" autocomplete="name" enterkeyhint="next">
+      </label>
+      <label class="field">
+        <span>联系电话</span>
+        <input type="tel" data-field="phone" placeholder="用于紧急联系" autocomplete="tel" inputmode="tel">
+      </label>
+    </div>
+    <label class="field">
+      <span>所属队伍 / 单位</span>
+      <input type="text" data-field="team" placeholder="如：厦门大学 XX 实践队">
+    </label>
+    <label class="field">
+      <span>备注（可选）</span>
+      <textarea data-field="note" rows="2" placeholder="如：保险单号、过敏史、特殊说明"></textarea>
+    </label>
+  </section>
+
+  <div class="card note-card">
+    <h2 class="card-title">② 上传材料</h2>
+    <p class="tip">拍完自动压缩，手机流量也省。<strong>照片只存于本机浏览器</strong>，不会上传服务器；刷新页面不会丢失。</p>
+    <p class="progress" id="progress">0 / 5 项材料已就绪</p>
+  </div>
+
+  <div id="slots"></div>
+
+  <p class="foot-tip">小贴士：身份证请平放、光线均匀、四角拍全；体检报告有多页时逐页添加，顺序即 PDF 页序；拍歪了可点 ⟳ 旋转。</p>
+</main>
+
+<footer class="bar">
+  <button type="button" class="btn primary" id="btn-generate">生成 PDF 并下载</button>
+  <div class="bar-links">
+    <button type="button" class="btn link" id="btn-clear">清空重填</button>
+    <button type="button" class="btn link" id="btn-copy-link">🔗 复制本页链接</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="busy" id="busy">
+  <div class="busy-box">
+    <div class="spinner"></div>
+    <p id="busy-text">正在生成…</p>
+  </div>
+</div>
+
+<div class="sheet" id="result">
+  <div class="sheet-box">
+    <h3>PDF 已生成 ✅</h3>
+    <p id="result-info"></p>
+    <button type="button" class="btn primary" id="btn-download">再次下载</button>
+    <button type="button" class="btn ghost" id="btn-share" hidden>发送到微信 / 邮件</button>
+    <button type="button" class="btn link" id="btn-close-result">关闭</button>
+    <p class="sheet-tip">iPhone 若提示「已下载」，可在「文件」App 中查看；安卓在「下载」文件夹。</p>
+  </div>
+</div>
+
+<script src="pdf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
