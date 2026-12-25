@@ -17,7 +17,7 @@
   ];
 
   var state = {
-    fields: { name: '', phone: '', team: '', note: '' },
+    fields: { name: '', phone: '', team: '青壹FC', note: '' },
     items: {}
   };
 
@@ -115,6 +115,7 @@
     return dbGet('draft').then(function (draft) {
       if (!draft) return;
       state.fields = Object.assign(state.fields, draft.fields || {});
+      if (!state.fields.team) state.fields.team = '青壹FC';
       SLOTS.forEach(function (s) {
         state.items[s.key] = ((draft.items || {})[s.key] || []).filter(function (it) { return it && it.blob; });
       });
@@ -750,9 +751,11 @@
 
     $('#btn-clear').addEventListener('click', function () {
       if (!confirm('确定清空所有已填写的内容和照片？')) return;
-      state.fields = { name: '', phone: '', team: '', note: '' };
+      state.fields = { name: '', phone: '', team: '青壹FC', note: '' };
       state.items = {};
-      document.querySelectorAll('[data-field]').forEach(function (i) { i.value = ''; });
+      document.querySelectorAll('[data-field]').forEach(function (i) {
+        i.value = i.getAttribute('data-field') === 'team' ? '青壹FC' : '';
+      });
       renderAll();
       dbPut('draft', null).catch(function () {});
       els.result.classList.remove('show');
